@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111110",
-  "theme_color": "#111110",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png",
