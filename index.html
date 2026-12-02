@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Domi Barbería, peluquería y barbería en Santa Teresa, Toledo.">
+  <title>Domi Barbería | Santa Teresa, Toledo</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #111110;
+      --fondo-suave: #191918;
+      --tarjeta: #1d1d1b;
+      --crema: #f2ecdf;
+      --texto-suave: #b6b0a5;
+      --cobre: #c28a57;
+      --cobre-claro: #d7a977;
+      --borde: rgba(242, 236, 223, .12);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --ancho: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 82px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--crema);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    body.menu-abierto {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    .contenedor {
+      width: min(var(--ancho), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .seccion {
+      padding: 88px 0;
+    }
+
+    .etiqueta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cobre-claro);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .etiqueta::before {
+      width: 25px;
+      height: 1px;
+      background: var(--cobre);
+      content: "";
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+    }
+
+    .intro-seccion {
+      max-width: 660px;
+      margin-bottom: 42px;
+    }
+
+    .intro-seccion p,
+    .texto-suave {
+      color: var(--texto-suave);
+    }
+
+    .boton {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 21px;
+      border: 1px solid var(--cobre);
+      border-radius: 999px;
+      background: var(--cobre);
+      color: #171411;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
+    }
+
+    .boton:hover {
+      transform: translateY(-2px);
+      border-color: var(--cobre-claro);
+      background: var(--cobre-claro);
+    }
+
+    .boton-secundario {
+      background: transparent;
+      color: var(--crema);
+    }
+
+    .boton-secundario:hover {
+      background: var(--cobre);
+      color: #171411;
+    }
+
+    .boton-pequeno {
+      min-height: 42px;
+      padding: 9px 16px;
+      font-size: .84rem;
+    }
+
+    /* Navegación */
+    .cabecera {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      border-bottom: 1px solid rgba(242, 236, 223, .08);
+      background: rgba(17, 17, 16, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    .barra {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .marca {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .marca-nombre {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      letter-spacing: .01em;
+    }
+
+    .marca-subtitulo {
+      margin-top: 5px;
+      color: var(--cobre-claro);
+      font-size: .63rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .nav-enlaces {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-enlaces a:not(.boton) {
+      color: #d5d0c6;
+      font-size: .85rem;
+      transition: color .2s ease;
+    }
+
+    .nav-enlaces a:not(.boton):hover {
+      color: var(--cobre-claro);
+    }
+
+    .menu-boton {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid var(--borde);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--crema);
+      cursor: pointer;
+    }
+
+    .menu-boton span {
+      display: block;
+      width: 20px;
+      height: 1px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: transform .2s ease;
+    }
+
+    /* Recuadros para imágenes */
+    .marcador-imagen {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      border: 1px dashed rgba(215, 169, 119, .55);
+      border-radius: 12px;
+      background:
+        radial-gradient(ellipse at center, rgba(194, 138, 87, .08), transparent 70%),
+        #242422;
+      color: #c6bfb3;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .marcador-imagen span {
+      max-width: 240px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 710px;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 75px;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(194, 138, 87, .12), transparent 38%),
+        var(--fondo);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: clamp(35px, 7vw, 95px);
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 18px 0 20px;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      letter-spacing: -.04em;
+    }
+
+    .hero h1 em {
+      color: var(--cobre-claro);
+      font-style: normal;
+    }
+
+    .hero-copy > p {
+      max-width: 510px;
+      margin-bottom: 28px;
+      color: var(--texto-suave);
+      font-size: 1.05rem;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-foto {
+      min-height: 440px;
+      border-radius: 18px;
+    }
+
+    .hero-nota {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      color: var(--texto-suave);
+      font-size: .85rem;
+    }
+
+    .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cobre);
+      box-shadow: 0 0 12px rgba(194, 138, 87, .5);
+    }
+
+    /* Servicios */
+    .servicios {
+      background: var(--fondo-suave);
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tarjeta-servicio {
+      overflow: hidden;
+      padding: 14px;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      background: var(--tarjeta);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .tarjeta-servicio:hover {
+      transform: translateY(-4px);
+      border-color: rgba(194, 138, 87, .5);
+    }
+
+    .tarjeta-servicio .marcador-imagen {
+      min-height: 160px;
+      border-radius: 9px;
+    }
+
+    .servicio-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 17px 3px 4px;
+    }
+
+    .servicio-info h3 {
+      margin: 0;
+      font-size: 1.17rem;
+    }
+
+    .precio {
+      flex-shrink: 0;
+      color: var(--cobre-claro);
+      font-weight: 700;
+    }
+
+    /* Sobre nosotros */
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(35px, 7vw, 90px);
+    }
+
+    .sobre-texto p {
+      max-width: 540px;
+      color: var(--texto-suave);
+    }
+
+    .sobre-foto {
+      min-height: 390px;
+    }
+
+    /* Galería */
+    .galeria {
+      background: var(--fondo-suave);
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .galeria-grid .marcador-imagen {
+      min-height: 220px;
+    }
+
+    /* Horario */
+    .horario-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: start;
+      gap: 60px;
+    }
+
+    .horario-tabla {
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      background: var(--tarjeta);
+    }
+
+    .fila-horario {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .fila-horario:last-child {
+      border-bottom: 0;
+    }
+
+    .fila-horario span:last-child {
+      color: var(--cobre-claro);
+      font-weight: 600;
+    }
+
+    /* Opiniones */
+    .opiniones {
+      background: var(--fondo-suave);
+    }
+
+    .opiniones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tarjeta-opinion {
+      padding: 23px;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      background: var(--tarjeta);
+    }
+
+    .perfil-opinion {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 17px;
+    }
+
+    .perfil-opinion .marcador-imagen {
+      width: 54px;
+      min-height: 54px;
+      padding: 5px;
+      border-radius: 50%;
+      font-size: .62rem;
+    }
+
+    .perfil-opinion h3 {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    .tarjeta-opinion p {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: .9rem;
+    }
+
+    .resena-marca {
+      color: var(--cobre-claro);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    /* Cómo llegar */
+    .llegar-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 35px;
+      align-items: stretch;
+    }
+
+    .mapa {
+      min-height: 340px;
+    }
+
+    .direccion {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      background: var(--tarjeta);
+    }
+
+    .direccion h3 {
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+    }
+
+    .direccion p {
+      color: var(--texto-suave);
+    }
+
+    /* Contacto */
+    .contacto {
+      padding: 76px 0;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(194, 138, 87, .13), transparent 70%),
+        #191816;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      margin: 14px 0;
+    }
+
+    .contacto > .contenedor > p {
+      color: var(--texto-suave);
+    }
+
+    .contacto-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    /* Footer */
+    .pie {
+      padding: 28px 0;
+      border-top: 1px solid var(--borde);
+      background: var(--fondo);
+    }
+
+    .pie-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--texto-suave);
+      font-size: .82rem;
+    }
+
+    .pie-enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .pie a:hover {
+      color: var(--cobre-claro);
+    }
+
+    /* Animación de aparición */
+    .revelar {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .revelar {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .nav-enlaces {
+        gap: 15px;
+      }
+
+      .nav-enlaces a:not(.boton) {
+        font-size: .79rem;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero-foto {
+        min-height: 360px;
+      }
+
+      .servicios-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .horario-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .contenedor {
+        width: min(var(--ancho), calc(100% - 32px));
+      }
+
+      .seccion {
+        padding: 70px 0;
+      }
+
+      .barra {
+        min-height: 68px;
+      }
+
+      .menu-boton {
+        display: block;
+      }
+
+      .nav-enlaces {
+        position: fixed;
+        inset: 68px 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 24px 24px 35px;
+        background: rgba(17, 17, 16, .98);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity .2s ease, transform .2s ease;
+      }
+
+      .nav-enlaces.abierto {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-enlaces a:not(.boton) {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--borde);
+        font-size: 1rem;
+      }
+
+      .nav-enlaces .boton {
+        margin-top: 22px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 118px 0 60px;
+      }
+
+      .hero-grid,
+      .sobre-grid,
+      .horario-grid,
+      .llegar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+      }
+
+      .hero-foto {
+        min-height: 300px;
+      }
+
+      .servicios-grid,
+      .opiniones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-servicio .marcador-imagen {
+        min-height: 190px;
+      }
+
+      .sobre-foto {
+        min-height: 300px;
+      }
+
+      .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .galeria-grid .marcador-imagen {
+        min-height: 155px;
+        padding: 12px;
+        font-size: .8rem;
+      }
+
+      .horario-grid {
+        gap: 25px;
+      }
+
+      .mapa {
+        min-height: 260px;
+      }
+
+      .pie-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="#inicio" aria-label="Domi Barbería, inicio">
+        <span class="marca-nombre">Domi Barbería</span>
+        <span class="marca-subtitulo">Peluquería · Barbería</span>
+      </a>
+
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav-enlaces" id="navegacion" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-nosotros">Nosotros</a>
+        <a href="#galeria">Galería</a>
+        <a href="#horario">Horario</a>
+        <a href="#como-llegar">Cómo llegar</a>
+        <a class="boton boton-pequeno" href="#contacto">Pedir cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-grid">
+        <div class="hero-copy revelar">
+          <span class="etiqueta">Santa Teresa · Toledo</span>
+          <h1>Tu estilo.<br><em>Tu momento.</em></h1>
+          <p>Domi Barbería, peluquería y barbería en el barrio de Santa Teresa, Toledo.</p>
+          <div class="hero-acciones">
+            <a class="boton" href="tel:+34602177169">Llamar ahora</a>
+            <a class="boton boton-secundario" href="#servicios">Ver servicios</a>
+          </div>
+          <div class="hero-nota">
+            <span class="punto" aria-hidden="true"></span>
+            <span>Abierto todos los días · 9:30–21:00</span>
+          </div>
+        </div>
+
+        <div class="marcador-imagen hero-foto revelar">
+          <span>📷 Foto principal: barbero trabajando</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion servicios" id="servicios">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Nuestros servicios</span>
+          <h2>Un estilo a tu medida</h2>
+          <p>Consulta los servicios disponibles y sus precios en el salón.</p>
+        </div>
+
+        <div class="servicios-grid">
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte de pelo</span></div>
+            <div class="servicio-info"><h3>Corte de pelo</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de arreglo de barba</span></div>
+            <div class="servicio-info"><h3>Arreglo de barba</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte y barba</span></div>
+            <div class="servicio-info"><h3>Corte + barba</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de arreglo de cejas</span></div>
+            <div class="servicio-info"><h3>Cejas</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte infantil</span></div>
+            <div class="servicio-info"><h3>Corte infantil</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de tratamientos</span></div>
+            <div class="servicio-info"><h3>Tratamientos</h3><span class="precio">00 €</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="sobre-nosotros">
+      <div class="contenedor sobre-grid">
+        <div class="sobre-texto revelar">
+          <span class="etiqueta">Sobre nosotros</span>
+          <h2>Bienvenido a Domi Barbería</h2>
+          <p>Somos una peluquería-barbería situada en el barrio de Santa Teresa, Toledo. Ponte en contacto con nosotros para pedir cita o consultar cualquier detalle.</p>
+          <a class="boton boton-secundario" href="#contacto">Contactar</a>
+        </div>
+        <div class="marcador-imagen sobre-foto revelar">
+          <span>📷 Foto del barbero/equipo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion galeria" id="galeria">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Galería</span>
+          <h2>Fotos de cortes y trabajos</h2>
+          <p>Una selección de imágenes para completar próximamente.</p>
+        </div>
+        <div class="galeria-grid">
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 1</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 2</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 3</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 4</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 5</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 6</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="horario">
+      <div class="contenedor horario-grid">
+        <div class="revelar">
+          <span class="etiqueta">Horario</span>
+          <h2>Te esperamos</h2>
+          <p class="texto-suave">Abierto de lunes a domingo.</p>
+        </div>
+        <div class="horario-tabla revelar" role="table" aria-label="Horario de apertura">
+          <div class="fila-horario" role="row"><span role="cell">Lunes</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Martes</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Miércoles</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Jueves</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Viernes</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Sábado</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Domingo</span><span role="cell">9:30–21:00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion opiniones" id="opiniones">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Opiniones</span>
+          <h2>Lo que dicen nuestros clientes</h2>
+          <p class="texto-suave">Reseñas de ejemplo pendientes de sustituir por opiniones reales.</p>
+        </div>
+
+        <div class="opiniones-grid">
+          <article class="tarjeta-opinion revelar">
+            <div class="perfil-opinion">
+              <div class="marcador-imagen"><span>📷 Perfil</span></div>
+              <h3>[Reseña de ejemplo]</h3>
+            </div>
+            <p class="resena-marca">[Reseña de ejemplo]</p>
+            <p>[Texto de reseña pendiente]</p>
+          </article>
+          <article class="tarjeta-opinion revelar">
+            <div class="perfil-opinion">
+              <div class="marcador-imagen"><span>📷 Perfil</span></div>
+              <h3>[Reseña de ejemplo]</h3>
+            </div>
+            <p class="resena-marca">[Reseña de ejemplo]</p>
+            <p>[Texto de reseña pendiente]</p>
+          </article>
+          <article class="tarjeta-opinion revelar">
+            <div class="perfil-opinion">
+              <div class="marcador-imagen"><span>📷 Perfil</span></div>
+              <h3>[Reseña de ejemplo]</h3>
+            </div>
+            <p class="resena-marca">[Reseña de ejemplo]</p>
+            <p>[Texto de reseña pendiente]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="como-llegar">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Cómo llegar</span>
+          <h2>Estamos en Santa Teresa</h2>
+        </div>
+        <div class="llegar-grid">
+          <div class="marcador-imagen mapa revelar">
+            <span>📍 Mapa de Google Maps</span>
+          </div>
+          <div class="direccion revelar">
+            <h3>Domi Barbería</h3>
+            <p>[Añadir dirección exacta], Santa Teresa, Toledo</p>
+            <a class="boton boton-secundario" href="https://www.google.com/maps/search/?api=1&query=Santa+Teresa%2C+Toledo" target="_blank" rel="noopener noreferrer">Ver zona en el mapa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="contenedor revelar">
+        <span class="etiqueta">Contacto · Cita previa</span>
+        <h2>Reserva tu cita</h2>
+        <p>Llámanos o síguenos en Instagram.</p>
+        <div class="contacto-acciones">
+          <a class="boton" href="tel:+34602177169">Llamar al 602 17 71 69</a>
+          <a class="boton boton-secundario" href="tel:+34925001895">Llamar al 925 00 18 95</a>
+          <a class="boton boton-secundario" href="https://www.instagram.com/domibarbertoledo/" target="_blank" rel="noopener noreferrer">Instagram @domibarbertoledo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <a class="marca" href="#inicio">
+        <span class="marca-nombre">Domi Barbería</span>
+        <span class="marca-subtitulo">Peluquería · Barbería</span>
+      </a>
+      <div class="pie-enlaces">
+        <a href="https://www.instagram.com/domibarbertoledo/" target="_blank" rel="noopener noreferrer">@domibarbertoledo</a>
+        <a href="tel:+34602177169">602 17 71 69</a>
+        <a href="tel:+34925001895">925 00 18 95</a>
+      </div>
+      <span>© 2026 Domi Barbería</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBoton = document.querySelector(".menu-boton");
+    const navegacion = document.querySelector(".nav-enlaces");
+
+    function cerrarMenu() {
+      navegacion.classList.remove("abierto");
+      document.body.classList.remove("menu-abierto");
+      menuBoton.setAttribute("aria-expanded", "false");
+      menuBoton.setAttribute("aria-label", "Abrir menú");
+    }
+
+    menuBoton.addEventListener("click", () => {
+      const abierto = navegacion.classList.toggle("abierto");
+      document.body.classList.toggle("menu-abierto", abierto);
+      menuBoton.setAttribute("aria-expanded", String(abierto));
+      menuBoton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    });
+
+    navegacion.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", cerrarMenu);
+    });
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") cerrarMenu();
+    });
+
+    const elementos = document.querySelectorAll(".revelar");
+
+    if ("IntersectionObserver" in window) {
+      const observador = new IntersectionObserver((entradas, observer) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add("visible");
+            observer.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elementos.forEach((elemento) => observador.observe(elemento));
+    } else {
+      elementos.forEach((elemento) => elemento.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
