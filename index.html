@@ -588,14 +588,17 @@
       .menu-boton { display: block; }
 
       .nav-enlaces {
-        position: fixed;
-        inset: 68px 0 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 24px 24px 35px;
-        background: rgba(17, 17, 16, .98);
+        padding: 8px 24px 76px;
+        background: #000;
+        border-bottom: 1px solid var(--borde);
         opacity: 0;
         pointer-events: none;
         transform: translateY(-10px);
