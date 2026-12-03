@@ -7,6 +7,7 @@
   <meta name="description" content="Domi Barbería, peluquería y barbería en Santa Teresa, Toledo.">
   <title>Domi Barbería | Santa Teresa, Toledo</title>
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -54,6 +55,10 @@
 
     button {
       font: inherit;
+    }
+
+    img, svg {
+      max-width: 100%;
     }
 
     .contenedor {
@@ -146,6 +151,7 @@
       font-size: .84rem;
     }
 
+    /* Navegación */
     .cabecera {
       position: fixed;
       z-index: 20;
@@ -220,6 +226,7 @@
       transition: transform .2s ease;
     }
 
+    /* Recuadros para imágenes */
     .marcador-imagen {
       min-height: 190px;
       display: grid;
@@ -239,6 +246,7 @@
       max-width: 240px;
     }
 
+    /* Hero */
     .hero {
       min-height: 710px;
       display: flex;
@@ -303,6 +311,7 @@
       box-shadow: 0 0 12px rgba(194, 138, 87, .5);
     }
 
+    /* Servicios */
     .servicios {
       background: var(--fondo-suave);
     }
@@ -351,6 +360,7 @@
       font-weight: 700;
     }
 
+    /* Sobre nosotros */
     .sobre-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -367,6 +377,7 @@
       min-height: 390px;
     }
 
+    /* Galería */
     .galeria {
       background: var(--fondo-suave);
     }
@@ -381,6 +392,7 @@
       min-height: 220px;
     }
 
+    /* Horario */
     .horario-grid {
       display: grid;
       grid-template-columns: .8fr 1.2fr;
@@ -412,6 +424,7 @@
       font-weight: 600;
     }
 
+    /* Opiniones */
     .opiniones {
       background: var(--fondo-suave);
     }
@@ -463,6 +476,7 @@
       font-weight: 700;
     }
 
+    /* Cómo llegar */
     .llegar-grid {
       display: grid;
       grid-template-columns: 1.3fr .7fr;
@@ -470,12 +484,8 @@
       align-items: stretch;
     }
 
-    .mapa-embed {
-      width: 100%;
+    .mapa {
       min-height: 340px;
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      background: var(--tarjeta);
     }
 
     .direccion {
@@ -489,6 +499,349 @@
     }
 
     .direccion h3 {
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+    }
+
+    .direccion p {
+      color: var(--texto-suave);
+    }
+
+    /* Contacto */
+    .contacto {
+      padding: 76px 0;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(194, 138, 87, .13), transparent 70%),
+        #191816;
+      text-align: center;
+    }
+
+    .contacto h2 {
+      margin: 14px 0;
+    }
+
+    .contacto > .contenedor > p {
+      color: var(--texto-suave);
+    }
+
+    .contacto-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    /* Footer */
+    .pie {
+      padding: 28px 0;
+      border-top: 1px solid var(--borde);
+      background: var(--fondo);
+    }
+
+    .pie-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--texto-suave);
+      font-size: .82rem;
+    }
+
+    .pie-enlaces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .pie a:hover {
+      color: var(--cobre-claro);
+    }
+
+    /* Animación de aparición */
+    .revelar {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .revelar {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .nav-enlaces {
+        gap: 15px;
+      }
+
+      .nav-enlaces a:not(.boton) {
+        font-size: .79rem;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero-foto {
+        min-height: 360px;
+      }
+
+      .servicios-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .horario-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .contenedor {
+        width: min(var(--ancho), calc(100% - 32px));
+      }
+
+      .seccion {
+        padding: 70px 0;
+      }
+
+      .barra {
+        min-height: 68px;
+      }
+
+      .menu-boton {
+        display: block;
+      }
+
+      .nav-enlaces {
+        position: fixed;
+        inset: 68px 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 24px 24px 35px;
+        background: rgba(17, 17, 16, .98);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity .2s ease, transform .2s ease;
+      }
+
+      .nav-enlaces.abierto {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-enlaces a:not(.boton) {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--borde);
+        font-size: 1rem;
+      }
+
+      .nav-enlaces .boton {
+        margin-top: 22px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 118px 0 60px;
+      }
+
+      .hero-grid,
+      .sobre-grid,
+      .horario-grid,
+      .llegar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+      }
+
+      .hero-foto {
+        min-height: 300px;
+      }
+
+      .servicios-grid,
+      .opiniones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-servicio .marcador-imagen {
+        min-height: 190px;
+      }
+
+      .sobre-foto {
+        min-height: 300px;
+      }
+
+      .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .galeria-grid .marcador-imagen {
+        min-height: 155px;
+        padding: 12px;
+        font-size: .8rem;
+      }
+
+      .horario-grid {
+        gap: 25px;
+      }
+
+      .mapa {
+        min-height: 260px;
+      }
+
+      .pie-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="cabecera">
+    <div class="contenedor barra">
+      <a class="marca" href="#inicio" aria-label="Domi Barbería, inicio">
+        <span class="marca-nombre">Domi Barbería</span>
+        <span class="marca-subtitulo">Peluquería · Barbería</span>
+      </a>
+
+      <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav-enlaces" id="navegacion" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-nosotros">Nosotros</a>
+        <a href="#galeria">Galería</a>
+        <a href="#horario">Horario</a>
+        <a href="#como-llegar">Cómo llegar</a>
+        <a class="boton boton-pequeno" href="#contacto">Pedir cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-grid">
+        <div class="hero-copy revelar">
+          <span class="etiqueta">Santa Teresa · Toledo</span>
+          <h1>Tu estilo.<br><em>Tu momento.</em></h1>
+          <p>Domi Barbería, peluquería y barbería en el barrio de Santa Teresa, Toledo.</p>
+          <div class="hero-acciones">
+            <a class="boton" href="tel:+34602177169">Llamar ahora</a>
+            <a class="boton boton-secundario" href="#servicios">Ver servicios</a>
+          </div>
+          <div class="hero-nota">
+            <span class="punto" aria-hidden="true"></span>
+            <span>Abierto todos los días · 9:30–21:00</span>
+          </div>
+        </div>
+
+        <div class="marcador-imagen hero-foto revelar">
+          <span>📷 Foto principal: barbero trabajando</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion servicios" id="servicios">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Nuestros servicios</span>
+          <h2>Un estilo a tu medida</h2>
+          <p>Consulta los servicios disponibles y sus precios en el salón.</p>
+        </div>
+
+        <div class="servicios-grid">
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte de pelo</span></div>
+            <div class="servicio-info"><h3>Corte de pelo</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de arreglo de barba</span></div>
+            <div class="servicio-info"><h3>Arreglo de barba</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte y barba</span></div>
+            <div class="servicio-info"><h3>Corte + barba</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de arreglo de cejas</span></div>
+            <div class="servicio-info"><h3>Cejas</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de corte infantil</span></div>
+            <div class="servicio-info"><h3>Corte infantil</h3><span class="precio">00 €</span></div>
+          </article>
+          <article class="tarjeta-servicio revelar">
+            <div class="marcador-imagen"><span>📷 Imagen de tratamientos</span></div>
+            <div class="servicio-info"><h3>Tratamientos</h3><span class="precio">00 €</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="sobre-nosotros">
+      <div class="contenedor sobre-grid">
+        <div class="sobre-texto revelar">
+          <span class="etiqueta">Sobre nosotros</span>
+          <h2>Bienvenido a Domi Barbería</h2>
+          <p>Somos una peluquería-barbería situada en el barrio de Santa Teresa, Toledo. Ponte en contacto con nosotros para pedir cita o consultar cualquier detalle.</p>
+          <a class="boton boton-secundario" href="#contacto">Contactar</a>
+        </div>
+        <div class="marcador-imagen sobre-foto revelar">
+          <span>📷 Foto del barbero/equipo</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion galeria" id="galeria">
+      <div class="contenedor">
+        <div class="intro-seccion revelar">
+          <span class="etiqueta">Galería</span>
+          <h2>Fotos de cortes y trabajos</h2>
+          <p>Una selección de imágenes para completar próximamente.</p>
+        </div>
+        <div class="galeria-grid">
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 1</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 2</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 3</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 4</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 5</span></div>
+          <div class="marcador-imagen revelar"><span>📷 Trabajo 6</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="horario">
+      <div class="contenedor horario-grid">
+        <div class="revelar">
+          <span class="etiqueta">Horario</span>
+          <h2>Te esperamos</h2>
+          <p class="texto-suave">Abierto de lunes a domingo.</p>
+        </div>
+        <div class="horario-tabla revelar" role="table" aria-label="Horario de apertura">
+          <div class="fila-horario" role="row"><span role="cell">Lunes</span><span role="cell">9:30–21:00</span></div>
+          <div class="fila-horario" role="row"><span role="cell">Martes</span><span role="cell">9:30–21:00</span></div>
+          <div classireccion h3 {
       margin-bottom: 12px;
       font-size: 1.6rem;
     }
