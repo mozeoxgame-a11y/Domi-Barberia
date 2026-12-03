@@ -5,9 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111110">
   <meta name="description" content="Domi Barbería, peluquería y barbería en Santa Teresa, Toledo.">
+  <meta name="application-name" content="Domi Barbería">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Domi Barbería">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <title>Domi Barbería | Santa Teresa, Toledo</title>
 
-  <!-- Google Fonts -->
+  <link rel="manifest" href="./manifest.json">
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png"
+  >
+  <link
+    rel="shortcut icon"
+    type="image/png"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png"
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -27,9 +48,7 @@
       --ancho: 1160px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -44,31 +63,17 @@
       line-height: 1.6;
     }
 
-    body.menu-abierto {
-      overflow: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    img, svg {
-      max-width: 100%;
-    }
+    body.menu-abierto { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img, svg { max-width: 100%; }
 
     .contenedor {
       width: min(var(--ancho), calc(100% - 40px));
       margin-inline: auto;
     }
 
-    .seccion {
-      padding: 88px 0;
-    }
+    .seccion { padding: 88px 0; }
 
     .etiqueta {
       display: inline-flex;
@@ -88,9 +93,7 @@
       content: "";
     }
 
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
+    h1, h2, h3, p { margin-top: 0; }
 
     h1, h2, h3 {
       font-family: var(--serif);
@@ -109,9 +112,7 @@
     }
 
     .intro-seccion p,
-    .texto-suave {
-      color: var(--texto-suave);
-    }
+    .texto-suave { color: var(--texto-suave); }
 
     .boton {
       min-height: 48px;
@@ -126,7 +127,8 @@
       color: #171411;
       font-size: .9rem;
       font-weight: 700;
-      transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
+      transition: background .25s ease, color .25s ease,
+                  transform .25s ease, border-color .25s ease;
     }
 
     .boton:hover {
@@ -141,8 +143,9 @@
     }
 
     .boton-secundario:hover {
-      background: var(--cobre);
-      color: #171411;
+      background: transparent;
+      border-color: var(--cobre-claro);
+      color: var(--cobre-claro);
     }
 
     .boton-pequeno {
@@ -151,7 +154,6 @@
       font-size: .84rem;
     }
 
-    /* Navegación */
     .cabecera {
       position: fixed;
       z-index: 20;
@@ -171,8 +173,25 @@
 
     .marca {
       display: inline-flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
       line-height: 1.1;
+    }
+
+    .marca-icono {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: block;
+      object-fit: cover;
+      border: 1px solid var(--cobre);
+      border-radius: 50%;
+    }
+
+    .marca-texto {
+      display: flex;
+      flex-direction: column;
     }
 
     .marca-nombre {
@@ -223,10 +242,8 @@
       height: 1px;
       margin: 5px auto;
       background: currentColor;
-      transition: transform .2s ease;
     }
 
-    /* Recuadros para imágenes */
     .marcador-imagen {
       min-height: 190px;
       display: grid;
@@ -242,11 +259,8 @@
       font-size: .9rem;
     }
 
-    .marcador-imagen span {
-      max-width: 240px;
-    }
+    .marcador-imagen span { max-width: 240px; }
 
-    /* Hero */
     .hero {
       min-height: 710px;
       display: flex;
@@ -283,7 +297,8 @@
       font-size: 1.05rem;
     }
 
-    .hero-acciones {
+    .hero-acciones,
+    .contacto-acciones {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -311,10 +326,7 @@
       box-shadow: 0 0 12px rgba(194, 138, 87, .5);
     }
 
-    /* Servicios */
-    .servicios {
-      background: var(--fondo-suave);
-    }
+    .servicios { background: var(--fondo-suave); }
 
     .servicios-grid {
       display: grid;
@@ -360,7 +372,6 @@
       font-weight: 700;
     }
 
-    /* Sobre nosotros */
     .sobre-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -373,14 +384,8 @@
       color: var(--texto-suave);
     }
 
-    .sobre-foto {
-      min-height: 390px;
-    }
-
-    /* Galería */
-    .galeria {
-      background: var(--fondo-suave);
-    }
+    .sobre-foto { min-height: 390px; }
+    .galeria { background: var(--fondo-suave); }
 
     .galeria-grid {
       display: grid;
@@ -388,11 +393,8 @@
       gap: 15px;
     }
 
-    .galeria-grid .marcador-imagen {
-      min-height: 220px;
-    }
+    .galeria-grid .marcador-imagen { min-height: 220px; }
 
-    /* Horario */
     .horario-grid {
       display: grid;
       grid-template-columns: .8fr 1.2fr;
@@ -415,19 +417,14 @@
       border-bottom: 1px solid var(--borde);
     }
 
-    .fila-horario:last-child {
-      border-bottom: 0;
-    }
+    .fila-horario:last-child { border-bottom: 0; }
 
     .fila-horario span:last-child {
       color: var(--cobre-claro);
       font-weight: 600;
     }
 
-    /* Opiniones */
-    .opiniones {
-      background: var(--fondo-suave);
-    }
+    .opiniones { background: var(--fondo-suave); }
 
     .opiniones-grid {
       display: grid;
@@ -476,7 +473,6 @@
       font-weight: 700;
     }
 
-    /* Cómo llegar */
     .llegar-grid {
       display: grid;
       grid-template-columns: 1.3fr .7fr;
@@ -484,9 +480,7 @@
       align-items: stretch;
     }
 
-    .mapa {
-      min-height: 340px;
-    }
+    .mapa { min-height: 340px; }
 
     .direccion {
       display: flex;
@@ -503,11 +497,8 @@
       font-size: 1.6rem;
     }
 
-    .direccion p {
-      color: var(--texto-suave);
-    }
+    .direccion p { color: var(--texto-suave); }
 
-    /* Contacto */
     .contacto {
       padding: 76px 0;
       background:
@@ -516,23 +507,14 @@
       text-align: center;
     }
 
-    .contacto h2 {
-      margin: 14px 0;
-    }
-
-    .contacto > .contenedor > p {
-      color: var(--texto-suave);
-    }
+    .contacto h2 { margin: 14px 0; }
+    .contacto > .contenedor > p { color: var(--texto-suave); }
 
     .contacto-acciones {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
       margin-top: 26px;
     }
 
-    /* Footer */
     .pie {
       padding: 28px 0;
       border-top: 1px solid var(--borde);
@@ -554,11 +536,8 @@
       gap: 18px;
     }
 
-    .pie a:hover {
-      color: var(--cobre-claro);
-    }
+    .pie a:hover { color: var(--cobre-claro); }
 
-    /* Animación de aparición */
     .revelar {
       opacity: 0;
       transform: translateY(18px);
@@ -572,10 +551,12 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+
       *, *::before, *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
       }
+
       .revelar {
         opacity: 1;
         transform: none;
@@ -583,47 +564,28 @@
     }
 
     @media (max-width: 850px) {
-      .nav-enlaces {
-        gap: 15px;
-      }
-
-      .nav-enlaces a:not(.boton) {
-        font-size: .79rem;
-      }
-
-      .hero-grid {
-        gap: 35px;
-      }
-
-      .hero-foto {
-        min-height: 360px;
-      }
-
-      .servicios-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .horario-grid {
-        gap: 30px;
-      }
+      .nav-enlaces { gap: 15px; }
+      .nav-enlaces a:not(.boton) { font-size: .79rem; }
+      .hero-grid { gap: 35px; }
+      .hero-foto { min-height: 360px; }
+      .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+      .horario-grid { gap: 30px; }
     }
 
     @media (max-width: 680px) {
-      .contenedor {
-        width: min(var(--ancho), calc(100% - 32px));
+      .contenedor { width: min(var(--ancho), calc(100% - 32px)); }
+      .seccion { padding: 70px 0; }
+      .barra { min-height: 68px; }
+
+      .marca-icono {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
       }
 
-      .seccion {
-        padding: 70px 0;
-      }
+      .marca-nombre { font-size: 1.08rem; }
 
-      .barra {
-        min-height: 68px;
-      }
-
-      .menu-boton {
-        display: block;
-      }
+      .menu-boton { display: block; }
 
       .nav-enlaces {
         position: fixed;
@@ -652,9 +614,7 @@
         font-size: 1rem;
       }
 
-      .nav-enlaces .boton {
-        margin-top: 22px;
-      }
+      .nav-enlaces .boton { margin-top: 22px; }
 
       .hero {
         min-height: auto;
@@ -672,22 +632,10 @@
         font-size: clamp(3rem, 13vw, 4.5rem);
       }
 
-      .hero-foto {
-        min-height: 300px;
-      }
-
-      .servicios-grid,
-      .opiniones-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tarjeta-servicio .marcador-imagen {
-        min-height: 190px;
-      }
-
-      .sobre-foto {
-        min-height: 300px;
-      }
+      .hero-foto { min-height: 300px; }
+      .servicios-grid, .opiniones-grid { grid-template-columns: 1fr; }
+      .tarjeta-servicio .marcador-imagen { min-height: 190px; }
+      .sobre-foto { min-height: 300px; }
 
       .galeria-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -700,13 +648,8 @@
         font-size: .8rem;
       }
 
-      .horario-grid {
-        gap: 25px;
-      }
-
-      .mapa {
-        min-height: 260px;
-      }
+      .horario-grid { gap: 25px; }
+      .mapa { min-height: 260px; }
 
       .pie-contenido {
         align-items: flex-start;
@@ -720,8 +663,15 @@
   <header class="cabecera">
     <div class="contenedor barra">
       <a class="marca" href="#inicio" aria-label="Domi Barbería, inicio">
-        <span class="marca-nombre">Domi Barbería</span>
-        <span class="marca-subtitulo">Peluquería · Barbería</span>
+        <img
+          class="marca-icono"
+          src="https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png"
+          alt=""
+        >
+        <span class="marca-texto">
+          <span class="marca-nombre">Domi Barbería</span>
+          <span class="marca-subtitulo">Peluquería · Barbería</span>
+        </span>
       </a>
 
       <button class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion">
@@ -746,10 +696,12 @@
           <span class="etiqueta">Santa Teresa · Toledo</span>
           <h1>Tu estilo.<br><em>Tu momento.</em></h1>
           <p>Domi Barbería, peluquería y barbería en el barrio de Santa Teresa, Toledo.</p>
+
           <div class="hero-acciones">
             <a class="boton" href="tel:+34602177169">Llamar ahora</a>
             <a class="boton boton-secundario" href="#servicios">Ver servicios</a>
           </div>
+
           <div class="hero-nota">
             <span class="punto" aria-hidden="true"></span>
             <span>Abierto todos los días · 9:30–21:00</span>
@@ -807,6 +759,7 @@
           <p>Somos una peluquería-barbería situada en el barrio de Santa Teresa, Toledo. Ponte en contacto con nosotros para pedir cita o consultar cualquier detalle.</p>
           <a class="boton boton-secundario" href="#contacto">Contactar</a>
         </div>
+
         <div class="marcador-imagen sobre-foto revelar">
           <span>📷 Foto del barbero/equipo</span>
         </div>
@@ -820,6 +773,7 @@
           <h2>Fotos de cortes y trabajos</h2>
           <p>Una selección de imágenes para completar próximamente.</p>
         </div>
+
         <div class="galeria-grid">
           <div class="marcador-imagen revelar"><span>📷 Trabajo 1</span></div>
           <div class="marcador-imagen revelar"><span>📷 Trabajo 2</span></div>
@@ -838,6 +792,7 @@
           <h2>Te esperamos</h2>
           <p class="texto-suave">Abierto de lunes a domingo.</p>
         </div>
+
         <div class="horario-tabla revelar" role="table" aria-label="Horario de apertura">
           <div class="fila-horario" role="row"><span role="cell">Lunes</span><span role="cell">9:30–21:00</span></div>
           <div class="fila-horario" role="row"><span role="cell">Martes</span><span role="cell">9:30–21:00</span></div>
@@ -867,6 +822,7 @@
             <p class="resena-marca">[Reseña de ejemplo]</p>
             <p>[Texto de reseña pendiente]</p>
           </article>
+
           <article class="tarjeta-opinion revelar">
             <div class="perfil-opinion">
               <div class="marcador-imagen"><span>📷 Perfil</span></div>
@@ -875,6 +831,7 @@
             <p class="resena-marca">[Reseña de ejemplo]</p>
             <p>[Texto de reseña pendiente]</p>
           </article>
+
           <article class="tarjeta-opinion revelar">
             <div class="perfil-opinion">
               <div class="marcador-imagen"><span>📷 Perfil</span></div>
@@ -893,14 +850,23 @@
           <span class="etiqueta">Cómo llegar</span>
           <h2>Estamos en Santa Teresa</h2>
         </div>
+
         <div class="llegar-grid">
           <div class="marcador-imagen mapa revelar">
             <span>📍 Mapa de Google Maps</span>
           </div>
+
           <div class="direccion revelar">
             <h3>Domi Barbería</h3>
             <p>[Añadir dirección exacta], Santa Teresa, Toledo</p>
-            <a class="boton boton-secundario" href="https://www.google.com/maps/search/?api=1&query=Santa+Teresa%2C+Toledo" target="_blank" rel="noopener noreferrer">Ver zona en el mapa</a>
+            <a
+              class="boton boton-secundario"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Santa+Teresa%2C+Toledo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver zona en el mapa
+            </a>
           </div>
         </div>
       </div>
@@ -911,10 +877,24 @@
         <span class="etiqueta">Contacto · Cita previa</span>
         <h2>Reserva tu cita</h2>
         <p>Llámanos o síguenos en Instagram.</p>
+
         <div class="contacto-acciones">
-          <a class="boton" href="tel:+34602177169">Llamar al 602 17 71 69</a>
-          <a class="boton boton-secundario" href="tel:+34925001895">Llamar al 925 00 18 95</a>
-          <a class="boton boton-secundario" href="https://www.instagram.com/domibarbertoledo/" target="_blank" rel="noopener noreferrer">Instagram @domibarbertoledo</a>
+          <a class="boton boton-secundario" href="tel:+34602177169">
+            Llamar al 602 17 71 69
+          </a>
+
+          <a class="boton boton-secundario" href="tel:+34925001895">
+            Llamar al 925 00 18 95
+          </a>
+
+          <a
+            class="boton boton-secundario"
+            href="https://www.instagram.com/domibarbertoledo/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram @domibarbertoledo
+          </a>
         </div>
       </div>
     </section>
@@ -922,15 +902,24 @@
 
   <footer class="pie">
     <div class="contenedor pie-contenido">
-      <a class="marca" href="#inicio">
-        <span class="marca-nombre">Domi Barbería</span>
-        <span class="marca-subtitulo">Peluquería · Barbería</span>
+      <a class="marca" href="#inicio" aria-label="Domi Barbería, inicio">
+        <img
+          class="marca-icono"
+          src="https://raw.githubusercontent.com/mozeoxgame-a11y/Domi-Barberia/fa4ca18f97ed93812a2cc604e418ff91121ecba6/file_0000000015748210af4130c74d4e1caa.png"
+          alt=""
+        >
+        <span class="marca-texto">
+          <span class="marca-nombre">Domi Barbería</span>
+          <span class="marca-subtitulo">Peluquería · Barbería</span>
+        </span>
       </a>
+
       <div class="pie-enlaces">
         <a href="https://www.instagram.com/domibarbertoledo/" target="_blank" rel="noopener noreferrer">@domibarbertoledo</a>
         <a href="tel:+34602177169">602 17 71 69</a>
         <a href="tel:+34925001895">925 00 18 95</a>
       </div>
+
       <span>© 2026 Domi Barbería</span>
     </div>
   </footer>
@@ -953,11 +942,11 @@
       menuBoton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
     });
 
-    navegacion.querySelectorAll("a").forEach((enlace) => {
+    navegacion.querySelectorAll("a").forEach(enlace => {
       enlace.addEventListener("click", cerrarMenu);
     });
 
-    document.addEventListener("keydown", (evento) => {
+    document.addEventListener("keydown", evento => {
       if (evento.key === "Escape") cerrarMenu();
     });
 
@@ -965,7 +954,7 @@
 
     if ("IntersectionObserver" in window) {
       const observador = new IntersectionObserver((entradas, observer) => {
-        entradas.forEach((entrada) => {
+        entradas.forEach(entrada => {
           if (entrada.isIntersecting) {
             entrada.target.classList.add("visible");
             observer.unobserve(entrada.target);
@@ -973,9 +962,9 @@
         });
       }, { threshold: 0.12 });
 
-      elementos.forEach((elemento) => observador.observe(elemento));
+      elementos.forEach(elemento => observador.observe(elemento));
     } else {
-      elementos.forEach((elemento) => elemento.classList.add("visible"));
+      elementos.forEach(elemento => elemento.classList.add("visible"));
     }
   </script>
 </body>
